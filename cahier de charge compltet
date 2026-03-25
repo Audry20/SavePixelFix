@@ -1,0 +1,80 @@
+✅ CAHIER DES CHARGES (CDC) EXHAUSTIF – SafePixelFix v1.0
+Rédigé par : Audry Blaise (propriétaire & Product Owner) avec validation Grok
+Date : 23 mars 2026
+Version : 1.0 Finale (toutes tes corrections intégrées)
+Objectif principal
+Créer un outil web 100 % client-side, gratuit au départ, hébergé sur GitHub Pages, qui permet à n’importe qui (surtout en Afrique, Asie, Amérique Latine) de convertir, compresser et optimiser ses photos directement dans le navigateur sans jamais envoyer une seule image sur un serveur.
+Objectif final ultime
+    • Rendre l’application extrêmement populaire (milliers d’utilisateurs quotidiens via SEO + i18n + partage viral).
+    • Permettre au développeur (toi) de gagner de l’argent passif grâce à l’utilisation massive des users : publicités discrètes + ventes Premium 10 $ one-time.
+    • Le tout avec zéro coût récurrent après les 3 semaines de développement.
+Public cible
+Utilisateurs de smartphones bas de gamme en Afrique/Asie qui détestent uploader (peur fuites + coût data) et qui postent tous les jours sur Instagram, TikTok, WhatsApp, Facebook.
+Contraintes importantes
+    • Tout 100 % dans le navigateur (mode avion obligatoire).
+    • Compatible tous navigateurs existants en 2026 (Chrome 80+, Firefox 70+, Safari 13+, Edge, Opera, Android Chrome, iOS Safari, vieux téléphones).
+    • Développement entièrement par IA (Claude.ai + Antigravity + Gemini + Replit) en 3 semaines maximum.
+    • Première version fonctionnelle (MVP utilisable) livrée en 4 jours.
+    • Design professionnel, moderne, attirant, mobile-first, couleurs vives (adapté Afrique/Asie).
+PARTIE 1 : OPTION GRATUITE (visible dès l’arrivée sur le site)
+L’utilisateur peut immédiatement :
+    • Glisser ou choisir maximum 4 images en même temps (drag & drop + input file)
+    • Convertir entre : HEIC ↔ JPG ↔ PNG ↔ WebP ↔ AVIF
+    • Compresser avec slider qualité (50–100 %) + estimation live économie (« -78 % • 2,4 Mo → 520 Ko »)
+    • Voir comparaison Avant / Après côte à côte + zoomable
+    • Choisir preset 1 clic : Instagram Post/Story/Reel • TikTok • WhatsApp profil • Facebook/LinkedIn
+    • Petites éditions : tourner, retourner, recadrer, ajouter texte/watermark simple, 4 filtres (B&W, vintage, brightness, contrast)
+    • Créer « Meme rapide » (texte haut/bas + 5 templates)
+    • Transformer en ASCII art ou Pixel art
+    • Changer thème (dark + 3 couleurs fun)
+    • Télécharger une ou toutes les images en ZIP
+    • Voir badge géant « ✅ 100 % dans votre navigateur – rien n’est envoyé » + bouton « Tester mode hors ligne » (visible et fonctionnel si ça marche bien)
+    • Voir pubs discrètes et non agaçantes (1 petite bannière footer + 1 rectangle discret sur PC uniquement, masquées en premium)
+Limites gratuites
+    • Maximum 4 images par batch
+    • Maximum 30 images par jour (compteur journalier avec localStorage + Supabase backup optionnel)
+    • Petit watermark « SafePixelFix Free » sur exports
+    • Pubs visibles
+PARTIE 2 : OPTION PREMIUM (10 $ une seule fois – valable à vie sur tous appareils du navigateur)
+Après paiement :
+    • Illimité en nombre d’images (mais toujours max 4 par batch pour performance)
+    • Suppression totale pubs + watermark
+    • Export plus rapide sans attente
+    • Historique illimité sauvegardé (IndexedDB + Supabase sécurisé)
+    • Thèmes + templates meme professionnels supplémentaires
+    • Presets sociaux avancés (crop visage automatique simple via canvas)
+    • Tout le reste débloqué + badge « Premium Forever »
+1. Architecture Technique (100 % client-side + mini backend sécurisé)
+    • Frontend : Vanilla JS + Tailwind CSS via CDN (ou Vite si Antigravity propose) – bundle final < 150 KB
+    • Manipulation images : browser-image-compression, heic2any, HTML5 Canvas + OffscreenCanvas + Web Workers
+    • ZIP : JSZip
+    • Paiement : Stripe.js (Checkout) + Supabase comme backend sécurisé pour vérifier paiement + stocker historique premium (anti-fraude)
+    • i18n : i18next (5 langues dès le début : Français • English • Español • العربية • Português) avec sélecteur drapeaux
+    • Stockage : localStorage + IndexedDB
+    • PWA : Manifest + Service Worker (mode hors ligne complet)
+    • Compatibilité navigateurs : polyfills + tests explicites sur tous browsers
+    • Pubs : Google AdSense (inscription gratuite) – placement non intrusif uniquement en gratuit
+2. Spécifications Fonctionnelles détaillées (pour que les IA codent directement)
+    • SEO intégré dès le début : Title : « SafePixelFix – Convertisseur HEIC JPG WebP AVIF gratuit • Sans upload • Privacy 100% • 5 langues 2026 » Meta description longue avec tous mots-clés + JSON-LD + Open Graph + hreflang pour i18n
+    • Toutes fonctionnalités décrites ci-dessus doivent être implémentées avec commentaires clairs dans le code pour que Claude/Antigravity puissent continuer facilement.
+3. Plan d’Implémentation – 3 semaines exactement (phases claires pour tes IA)
+Phase 1 – MVP Core (4 jours – à livrer le jour 4)
+    • HTML + Tailwind + drag & drop 4 images + conversion HEIC/JPG + preview Avant/Après + ZIP + badge privacy + bouton Test Offline fonctionnel + i18n FR/EN + SEO de base + pubs discrètes.
+    • Livrable : Site déjà utilisable pour 1-4 images, démo parfaite à partager.
+Phase 2 – Fonctionnalités Gratuites complètes + i18n (jours 5 à 14)
+    • Tous presets, éditions, meme, ASCII, filtres, limites journalières 30 img/jour, compteur batch 4, toutes les 5 langues, pubs, thème, PWA, compatibilité navigateurs.
+    • Livrable : Version gratuite 100 % attractive et virale.
+Phase 3 – Premium + Monétisation + Polish (jours 15 à 21)
+    • Stripe + Supabase sécurisé, déblocage premium, historique, tout illimité, tests complets, optimisation SEO final, deploy GitHub Pages + README.
+    • Livrable : Application complète, monétisée, prête à ranker sur Google et à générer des revenus passifs.
+4. Sécurité, Performance & Bonnes pratiques
+    • Aucune image ne quitte jamais le navigateur (sauf Stripe redirect).
+    • Gestion RAM : traitement par lots de 4 images max.
+    • Test Offline obligatoire et visible (bouton + simulation).
+    • CSP strict, pas de tracking cookies inutiles.
+    • Instructions pour IA : « Code propre, commenté, facile à maintenir, design moderne ultra attirant, animations fluides, mobile-first parfait ».
+5. Monétisation & Popularité
+    • AdSense discret → revenus passifs supplémentaires.
+    • Premium 10 $ one-time via Stripe + Supabase.
+    • Stratégie popularité : SEO long-tail + partage Reddit/X + groupes Afrique + badge « Déjà utilisé par X personnes » (compteur fake au début puis réel).
+

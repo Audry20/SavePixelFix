@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<!-- ============================================================
+     index.html — SafePixelFix v1.1
+     Structure HTML pure. Styles → styles.css | JS → script.js
+     i18n → i18n.js | PWA → manifest.json + sw.js
+     Auteur : Audry Blaise | Licence : MIT
+     ============================================================ -->
+<html lang="fr" dir="ltr" data-lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ── SEO Primaire ── -->
+  <title>SafePixelFix – Convertisseur HEIC JPG WebP AVIF gratuit • Sans upload • Privacy 100% • 2026</title>
+  <meta name="description" content="Convertissez et compressez gratuitement vos photos HEIC, JPG, PNG, WebP, AVIF directement dans votre navigateur. Aucune image n'est jamais envoyée sur un serveur. 100% privé, fonctionne hors ligne. Gratuit pour toujours." />
+  <meta name="keywords" content="convertir HEIC JPG, compresser photo gratuit, HEIC to JPG, WebP AVIF converter, sans upload, privé, offline, mobile" />
+  <meta name="author" content="SafePixelFix" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://safepixelfix.github.io/" />
+
+  <!-- ── hreflang i18n ── -->
+  <link rel="alternate" hreflang="fr" href="https://safepixelfix.github.io/?lang=fr" />
+  <link rel="alternate" hreflang="en" href="https://safepixelfix.github.io/?lang=en" />
+  <link rel="alternate" hreflang="es" href="https://safepixelfix.github.io/?lang=es" />
+  <link rel="alternate" hreflang="pt" href="https://safepixelfix.github.io/?lang=pt" />
+  <link rel="alternate" hreflang="ar" href="https://safepixelfix.github.io/?lang=ar" />
+  <link rel="alternate" hreflang="sw" href="https://safepixelfix.github.io/?lang=sw" />
+  <link rel="alternate" hreflang="x-default" href="https://safepixelfix.github.io/" />
+
+  <!-- ── Open Graph ── -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:title"       content="SafePixelFix – Convertisseur photo 100% privé" />
+  <meta property="og:description" content="HEIC, JPG, PNG, WebP, AVIF — Tout dans votre navigateur. Gratuit, rapide, 100% privé." />
+  <meta property="og:url"         content="https://safepixelfix.github.io/" />
+  <meta property="og:image"       content="https://safepixelfix.github.io/og-image.png" />
+  <meta property="og:locale"      content="fr_FR" />
+  <meta property="og:site_name"   content="SafePixelFix" />
+
+  <!-- ── Twitter Card ── -->
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:title"       content="SafePixelFix – Convertisseur photo 100% privé" />
+  <meta name="twitter:description" content="HEIC, JPG, PNG, WebP, AVIF — Tout dans votre navigateur." />
+  <meta name="twitter:image"       content="https://safepixelfix.github.io/og-image.png" />
+
+  <!-- ── PWA ── -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#09090B" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="SafePixelFix" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+
+  <!-- ── Polices Google ── -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+
+  <!-- ── Feuille de style principale ── -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- ── JSON-LD Schema.org ── -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "SafePixelFix",
+    "url": "https://safepixelfix.github.io/",
+    "description": "Convertisseur et compresseur d'images 100% client-side. HEIC, JPG, PNG, WebP, AVIF. Aucune image envoyée sur un serveur.",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Web Browser",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "inLanguage": ["fr", "en", "es", "pt", "ar", "sw"],
+    "featureList": [
+      "Conversion HEIC vers JPG/PNG/WebP/AVIF",
+      "Compression d'images sans serveur",
+      "Mode hors-ligne (PWA)",
+      "Téléchargement ZIP",
+      "100% privé - aucune image envoyée"
+    ]
+  }
+  </script>
+
+  <!-- ── AdSense (placeholder — activer après approbation) ── -->
+  <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXX" crossorigin="anonymous"></script> -->
+</head>
+
+<body class="empty">
+
+<!-- ══════════════════════════════════════════
+     BARRE DE PROGRESSION HAUT DE PAGE
+     Indicateur de conversion en cours (2px)
+══════════════════════════════════════════ -->
+<div id="top-bar" role="progressbar" aria-hidden="true"></div>
+
+
+<!-- ══════════════════════════════════════════
+     TOAST / NOTIFICATION SYSTÈME
+══════════════════════════════════════════ -->
+<div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+
+<!-- ══════════════════════════════════════════
+     EN-TÊTE — navigation principale
+══════════════════════════════════════════ -->
+<header class="header" role="banner">
+  <div class="header-inner">
+
+    <!-- Logo -->
+    <a href="/" class="logo" aria-label="SafePixelFix — Accueil">
+      <div class="logo-mark" aria-hidden="true">
+        <!-- Icône Shield + Pixel -->
+        <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M12 2L4 6v6c0 5.25 3.5 10.15 8 11.5C16.5 22.15 20 17.25 20 12V6L12 2z"/>
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M9 12l2 2 4-4"/>
+        </svg>
+      </div>
+      <span class="logo-name">SafePixel<em>Fix</em></span>
+    </a>
+
+    <!-- Actions droite -->
+    <div class="header-right">
+
+      <!-- Badge privacy animé -->
+      <div class="privacy-pill" role="status" aria-label="Application 100% privée">
+        <div class="priv-dot" aria-hidden="true"></div>
+        <span data-i18n="privacyPill">100% Privé</span>
+      </div>
+
+      <!-- Sélecteur de langue -->
+      <div class="lang-dd" role="navigation" aria-label="Sélection de la langue">
+        <button class="lang-trigger" id="lang-trigger"
+                aria-haspopup="true" aria-expanded="false"
+                aria-controls="lang-menu">
+          <span id="lang-flag" aria-hidden="true">🇫🇷</span>
+          <span id="lang-current">Français</span>
+          <svg class="chev" fill="none" stroke="currentColor" stroke-width="2.5"
+               viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+
+        <div class="lang-menu" id="lang-menu" role="menu">
+          <button class="lang-opt active" role="menuitem" data-lang-code="fr">
+            <span class="lang-flag" aria-hidden="true">🇫🇷</span>
+            <span>Français</span>
+            <svg class="tick" fill="none" stroke="currentColor" stroke-width="2.5"
+                 viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>
+          </button>
+          <button class="lang-opt" role="menuitem" data-lang-code="en">
+            <span class="lang-flag" aria-hidden="true">🇬🇧</span>
+            <span>English</span>
+            <svg class="tick" fill="none" stroke="currentColor" stroke-width="2.5"
+                 viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>
+          </button>
+          <div class="lang-sep" role="separator"></div>
+          <button class="lang-opt" role="menuitem" data-lang-code="es">
+            <span class="lang-flag" aria-hidden="true">🇪🇸</span>
+            <span>Español</span>
+            <svg class="tick" fill="none" stroke="currentColor" stroke-width="2.5"
+                 viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>
+          </button>
+          <button class="lang-opt" role="menuitem" data-lang-code="pt">
+            <span class="lang-flag" aria-hidden="true">🇧🇷</span>
+            <span>Português</span>
+            <svg class="tick" fill="none" stroke="currentColor" stroke-width="2.5"
+                 viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>
+          </button>
+          <button class="lang-opt" role="menuitem" data-lang-code="ar">
+            <span class="lang-flag" aria-hidden="true">🇸🇦</span>
+            <span>العربية</span>
+            <svg class="tick" fill="none" stroke="currentColor" stroke-width="2.5"
+                 viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>
+          </button>
+          <button class="lang-opt" role="menuitem" data-lang-code="sw">
+            <span class="lang-flag" aria-hidden="true">🇹🇿</span>
+            <span>Kiswahili</span>
+            <svg class="tick" fill="none" stroke="currentColor" stroke-width="2.5"
+                 viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</header>
+
+
+<!-- ══════════════════════════════════════════
+     CONTENU PRINCIPAL
+══════════════════════════════════════════ -->
+<main id="main-content">
+<div class="page">
+
+
+  <!-- ── HERO ─────────────────────────────────── -->
+  <section class="hero" aria-labelledby="hero-title">
+
+    <div class="kicker a1" aria-hidden="true">
+      <div class="kicker-dot"></div>
+      <span data-i18n="kickerText">Aucune image n'est jamais uploadée</span>
+    </div>
+
+    <h1 class="hero-title a2" id="hero-title">
+      <span data-i18n="heroLine1">Convertir &amp; Compresser</span><br/>
+      <em data-i18n="heroLine2">sans rien envoyer.</em>
+    </h1>
+
+    <p class="hero-sub a3" data-i18n="heroSub">
+      HEIC, JPG, PNG, WebP, AVIF —<br/>
+      Tout se passe dans votre navigateur.<br/>
+      Gratuit, rapide, 100&nbsp;% privé.
+    </p>
+
+    <!-- Compteurs sociaux -->
+    <div class="hero-stats a4" role="group" aria-label="Statistiques">
+      <div class="stat-item">
+        <span class="stat-val" id="ctr-users" aria-label="Nombre d'utilisateurs">12 847</span>
+        <span class="stat-label" data-i18n="statsUsers">utilisateurs</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-val">0</span>
+        <span class="stat-label" data-i18n="statsUploads">photos uploadées</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-val">100%</span>
+        <span class="stat-label" data-i18n="statsPrivacy">privé</span>
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- ── ZONE DE DÉPÔT ─────────────────────────── -->
+  <section class="section a5" id="sect-drop" aria-label="Zone de dépôt d'images">
+
+    <div class="drop-wrap" id="drop-wrap">
+      <div class="drop-zone" id="drop-zone"
+           role="button" tabindex="0"
+           aria-label="Zone de glisser-déposer. Cliquez ou appuyez sur Entrée pour choisir des fichiers"
+           aria-describedby="drop-desc">
+
+        <!-- Icône animée -->
+        <div class="icon-wrap" aria-hidden="true">
+          <div class="icon-pulse"></div>
+          <div class="icon-pulse" style="animation-delay:.9s;"></div>
+          <div class="icon-orbit"></div>
+          <div class="icon-box">
+            <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path class="arrow" stroke-linecap="round" stroke-linejoin="round"
+                d="M12 16V4m0 0l-3.5 3.5M12 4l3.5 3.5"/>
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M20.59 13.41A8 8 0 1 0 5 16"/>
+            </svg>
+          </div>
+        </div>
+
+        <p class="drop-title" data-i18n="dropTitle">Glissez vos photos ici</p>
+        <p class="drop-sub" id="drop-desc" data-i18n="dropSub">ou cliquez pour choisir · Maximum 4 images</p>
+
+        <!-- Formats supportés -->
+        <div class="fmt-tags" aria-label="Formats supportés">
+          <span class="fmt-tag">HEIC</span>
+          <span class="fmt-tag">HEIF</span>
+          <span class="fmt-tag">JPG</span>
+          <span class="fmt-tag">PNG</span>
+          <span class="fmt-tag">WebP</span>
+          <span class="fmt-tag">AVIF</span>
+        </div>
+
+        <!-- Actions -->
+        <div class="drop-actions">
+          <button class="btn btn-primary btn-lg" id="choose-files-btn" tabindex="-1" type="button">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/>
+            </svg>
+            <span data-i18n="chooseCta">Choisir des fichiers</span>
+          </button>
+          <button class="btn btn-ghost" id="btn-test-offline" type="button" tabindex="-1">
+            <span data-i18n="testOffline">📶 Tester hors ligne</span>
+          </button>
+        </div>
+
+        <!-- Quota journalier -->
+        <div class="quota-row" role="group" aria-label="Quota journalier">
+          <span class="quota-label" data-i18n="quotaLabel">Quota aujourd'hui :</span>
+          <div class="quota-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="30">
+            <div class="quota-fill" id="quota-fill"></div>
+          </div>
+          <span class="quota-count" id="quota-count" aria-live="polite">0 / 30</span>
+        </div>
+
+        <!-- Input fichier caché -->
+        <input type="file" id="file-input" multiple
+               accept="image/*,.heic,.heif"
+               aria-label="Sélectionner des images"
+               style="display:none;" />
+      </div>
+    </div>
+
+    <!-- Indice état vide -->
+    <p class="empty-hint" data-i18n="emptyHint" aria-hidden="true">
+      ↑ Ajoutez des images pour voir les options de conversion
+    </p>
+
+  </section>
+
+
+  <!-- ── CARTES FICHIERS ────────────────────────── -->
+  <section class="section a6" id="sect-files" aria-label="Fichiers sélectionnés" style="display:none;">
+    <div class="files-header">
+      <span class="sect-label" data-i18n="selectedLabel">Images sélectionnées</span>
+      <button class="btn btn-ghost btn-danger" id="btn-clear-all" type="button">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+             style="width:12px;height:12px;" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0
+               01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1
+               1 0 00-1 1v3M4 7h16"/>
+        </svg>
+        <span data-i18n="clearAll">Tout effacer</span>
+      </button>
+    </div>
+    <!-- Les cartes sont injectées dynamiquement par script.js -->
+    <div class="files-grid" id="files-grid" role="list" aria-label="Liste des images"></div>
+  </section>
+
+
+  <!-- ── OPTIONS DE CONVERSION ─────────────────── -->
+  <section class="section a7" id="sect-options" aria-labelledby="options-title">
+    <div class="card">
+      <p class="card-title" id="options-title" data-i18n="optionsTitle">Options de conversion</p>
+      <div class="options-grid">
+
+        <!-- Sélection format -->
+        <div>
+          <label class="opt-label" data-i18n="formatLabel">Format de sortie</label>
+          <div class="fmt-pills" id="fmt-pills" role="group" aria-label="Format de sortie">
+            <button class="fmt-pill active" data-fmt="jpg" type="button">JPG</button>
+            <button class="fmt-pill" data-fmt="png" type="button">PNG</button>
+            <button class="fmt-pill" data-fmt="webp" type="button">WebP</button>
+            <button class="fmt-pill" data-fmt="avif" type="button">AVIF</button>
+          </div>
+        </div>
+
+        <!-- Slider qualité -->
+        <div>
+          <label class="opt-label" for="q-slider" data-i18n="qualityLabel">Qualité</label>
+          <div class="q-header">
+            <div>
+              <span class="q-val" id="q-val" aria-live="polite">85</span>
+              <span class="q-unit">%</span>
+            </div>
+            <span class="q-desc" id="q-desc" data-i18n="qualityDesc">Optimal</span>
+          </div>
+          <input type="range" id="q-slider" class="slider"
+                 min="50" max="100" value="85"
+                 style="--pct:70%"
+                 aria-label="Niveau de qualité de compression"
+                 aria-valuenow="85" aria-valuemin="50" aria-valuemax="100" />
+          <div class="slider-ticks" aria-hidden="true">
+            <span data-i18n="qMin">50% · Léger</span>
+            <span data-i18n="qMax">100% · Max</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bande d'estimation -->
+      <div class="est-strip" aria-live="polite" aria-label="Estimation des économies">
+        <span class="est-lbl" data-i18n="estLabel">Économie estimée</span>
+        <div class="est-vals">
+          <span class="est-bef" id="est-bef">—</span>
+          <span class="est-arr" aria-hidden="true">→</span>
+          <span class="est-aft" id="est-aft">—</span>
+          <span class="est-badge" id="est-badge">—</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── BARRE D'ACTION ─────────────────────────── -->
+  <section class="section" id="sect-action" style="margin-top:10px;">
+    <div class="action-bar">
+      <div class="act-left">
+        <span class="act-title" id="act-title" aria-live="polite">
+          <span id="act-count">4</span>
+          <span data-i18n="actionTitle"> images prêtes à convertir</span>
+        </span>
+        <span class="act-sub" id="act-sub" aria-live="polite" data-i18n="actionSub">
+          Vers JPG · Qualité 85% · ~—
+        </span>
+      </div>
+      <div class="act-btns">
+        <button class="btn btn-secondary" id="btn-zip" type="button">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+          </svg>
+          <span data-i18n="zipBtn">Tout en ZIP</span>
+        </button>
+        <button class="btn btn-primary btn-lg" id="btn-convert" type="button">
+          <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+          </svg>
+          <span data-i18n="convertBtn">Convertir &amp; Compresser</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── BANNIÈRE PREMIUM ───────────────────────── -->
+  <section class="section" id="sect-prem" style="margin-top:10px;"
+           aria-label="Offre Premium">
+    <div class="premium-banner">
+      <div class="prem-left">
+        <div class="prem-icon" aria-hidden="true">👑</div>
+        <div>
+          <div class="prem-title" data-i18n="premTitle">Premium Forever — 10 $ une seule fois</div>
+          <div class="prem-sub" data-i18n="premSub">Images illimitées · Zéro pub · Zéro watermark · Historique</div>
+        </div>
+      </div>
+      <button class="btn-premium" id="btn-premium" type="button">
+        <span aria-hidden="true">👑</span>
+        <span data-i18n="premCta">Voir l'offre</span>
+        <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </section>
+
+
+</div><!-- /.page -->
+</main>
+
+
+<!-- ══════════════════════════════════════════
+     PIED DE PAGE
+══════════════════════════════════════════ -->
+<footer class="footer-wrap" role="contentinfo">
+
+  <!-- Slot publicitaire footer (AdSense) -->
+  <div class="ad-row" id="ad-footer" aria-label="Publicité">
+    <div class="ad-slot">
+      <span aria-hidden="true">📢</span>
+      <span data-i18n="adText">Publicité — Merci de soutenir SafePixelFix gratuit</span>
+    </div>
+    <!-- ins class="adsbygoogle" data-ad-client="ca-pub-XXXXX" data-ad-slot="XXXXX" data-ad-format="auto"></ins -->
+  </div>
+
+  <div class="footer-inner">
+    <div class="footer-left">
+      <span class="footer-brand">SafePixelFix</span>
+      <span class="footer-ver">v1.1</span>
+    </div>
+    <nav class="footer-links" aria-label="Liens footer">
+      <a href="#" class="footer-link" data-i18n="footerPrivacy">Confidentialité</a>
+      <a href="https://github.com/safepixelfix" class="footer-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="#" class="footer-link" id="btn-share" data-i18n="footerShare">Partager</a>
+    </nav>
+    <span class="footer-credit" data-i18n="footerCredit">
+      Fait avec ❤️ pour l'Afrique, l'Asie &amp; le monde
+    </span>
+  </div>
+
+</footer>
+
+
+<!-- ══════════════════════════════════════════
+     SCRIPTS EXTERNES
+     Ordre : i18n d'abord, puis logique app
+══════════════════════════════════════════ -->
+<!-- heic2any — conversion HEIC client-side -->
+<script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js" defer></script>
+<!-- browser-image-compression — compression avancée -->
+<script src="https://cdn.jsdelivr.net/npm/browser-image-compression@2.0.2/dist/browser-image-compression.js" defer></script>
+<!-- JSZip — génération ZIP client-side -->
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" defer></script>
+
+<!-- Traductions i18n (doit être chargé avant script.js) -->
+<script src="i18n.js"></script>
+<!-- Logique principale de l'application -->
+<script src="script.js"></script>
+
+</body>
+</html>
